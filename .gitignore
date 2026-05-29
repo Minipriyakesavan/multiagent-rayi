@@ -1,0 +1,23 @@
+# Never commit real credentials
+.env
+mcp_config.json
+multiagent-rayi-mcp.json
+
+# Claude Code machine-specific settings
+.claude/
+
+# Python build artifacts
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Data and memory files (contain runtime state)
+data/
+
+# IDE
+.vscode/
+.idea/

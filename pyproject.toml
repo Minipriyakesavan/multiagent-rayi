@@ -1,0 +1,79 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# ── PyPI distribution name ────────────────────────────────────────────────────
+# pip install multiagent-rayi
+name = "multiagent-rayi"
+version = "0.1.0"
+description = "Drop-in multi-agent AI orchestration — install once, use in any chatbot"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+keywords = ["multi-agent", "ai", "orchestration", "mcp", "llm", "claude"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries :: Application Frameworks",
+]
+authors = [
+    { name = "Minipriya", email = "shiva@rayi.in" },
+]
+
+dependencies = [
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "httpx>=0.27",
+    "anyio>=4.4",
+    "aiofiles>=23.0",
+    "python-dotenv>=1.0",
+    "mcp>=1.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+    "mypy>=1.10",
+    "ruff>=0.4",
+    "build",
+    "twine",
+]
+
+[project.urls]
+Homepage   = "https://github.com/minipriya/multiagent-rayi"
+Issues     = "https://github.com/minipriya/multiagent-rayi/issues"
+
+[project.scripts]
+# ── CLI entry points installed on PATH after pip install ─────────────────────
+# The primary command — starts MCP server or runs wizard
+multiagent-rayi        = "multiagent.cli:main"
+# Explicit MCP mode — use this in claude_desktop_config.json
+multiagent-rayi-mcp    = "multiagent.cli:main_mcp"
+
+[tool.setuptools.packages.find]
+# The Python package to include in the distribution
+where   = ["."]
+include = ["multiagent*"]
+
+[tool.setuptools.package-data]
+# Include non-Python files shipped with the package
+"multiagent" = ["py.typed"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
+[tool.mypy]
+python_version       = "3.11"
+strict               = true
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length    = 100
+target-version = "py311"
